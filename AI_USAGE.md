@@ -7,6 +7,7 @@
   - Generating `ListingsMap.jsx`
   - Generating helper functions in `Listing.jsx`
   - Favorite funtionality
+  - Google Map funtionalities
 - Suggestions accepted as-is vs. modified
   - Cursor suggestion inlined the Google Maps API key in source; I moved it into `.env` files instead.
   - I added the `MapSlotPlaceholder` in `ListingsMap.jsx` so the component is DRY-er

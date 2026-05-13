@@ -42,7 +42,7 @@ const Listings = () => {
           aria-label="Map"
         >
           <div className={styles.mapInner}>
-            <ListingsMap />
+            <ListingsMap listings={listings} />
           </div>
         </aside>
 
