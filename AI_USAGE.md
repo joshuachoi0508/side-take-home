@@ -6,7 +6,9 @@
   - Generating the custom hook for fetching listings
   - Generating `ListingsMap.jsx`
   - Generating helper functions in `Listing.jsx`
+  - Favorite funtionality
 - Suggestions accepted as-is vs. modified
   - Cursor suggestion inlined the Google Maps API key in source; I moved it into `.env` files instead.
   - I added the `MapSlotPlaceholder` in `ListingsMap.jsx` so the component is DRY-er
   - I iterated on `getListPriceString` and `getAddressString` function in Listing.jsx to simplify them
+  - Fixed heart styling

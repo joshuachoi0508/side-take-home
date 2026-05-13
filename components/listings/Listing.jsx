@@ -1,3 +1,6 @@
+import Image from 'next/image';
+import { useState } from 'react';
+import { isFavoriteMlsId, toggleFavoriteMlsId } from '../../lib/favoritesStorage';
 import styles from './Listing.module.css';
 
 const findBathroomCount = (fullBaths, halfBaths) => {
@@ -32,14 +35,35 @@ const getListedDateString = (listDate) => {
 
 const Listing = ({ listing }) => {
   const addressLine = getAddressString(listing.address);
+  const mlsId = listing.mlsId ?? listing.listingId;
+  const [favorited, setFavorited] = useState(() => isFavoriteMlsId(mlsId));
+
+  const handleFavoriteClick = () => {
+    setFavorited(toggleFavoriteMlsId(mlsId));
+  };
 
   return (
     <li className={styles.listing}>
-      <div>
-        <img 
+      <div className={styles.media}>
+        <button
+          type="button"
+          className={styles.favoriteBtn}
+          onClick={handleFavoriteClick}
+          aria-pressed={favorited}
+          aria-label={favorited ? 'Remove listing from favorites' : 'Save listing to favorites'}
+        >
+          <Image
+            src={favorited ? '/heart-fill.svg' : '/heart-stroke.svg'}
+            alt=""
+            width={39}
+            height={36}
+            aria-hidden
+          />
+        </button>
+        <img
           className={styles.listingImage}
-          src={listing.photos?.[0]} 
-          alt={addressLine || listing.address?.city || 'Listing'} 
+          src={listing.photos?.[0]}
+          alt={addressLine || listing.address?.city || 'Listing'}
         />
       </div>
 

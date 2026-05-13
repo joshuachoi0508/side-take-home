@@ -4,13 +4,34 @@
   box-sizing: border-box;
 }
 
+.media {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.favoriteBtn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 1;
+  padding: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.favoriteBtn:focus-visible {
+  outline: 2px solid #373342;
+  outline-offset: 2px;
+}
+
 .listingImage {
   display: block;
   width: 100%;
   height: 280px;
   object-fit: cover;
   object-position: center;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .propertyText {
