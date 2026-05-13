@@ -73,6 +73,15 @@
   display: none;
 }
 
+.propertyListings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 37px 59px;
+  list-style: none;
+  padding: 40px 50px;
+  margin: 0;
+}
+
 @media (max-width: 768px) {
   .main {
     flex-direction: column;

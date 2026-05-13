@@ -51,11 +51,11 @@ const Listings = () => {
           {error && <div>Error: {error.message}</div>}
           
           {!isLoading && !error && (
-            <ul>
+            <ul className={styles.propertyListings}>
               {listings.map((listing) => (
-                <Listing 
-                  key={listing.id} 
-                  listing={listing} 
+                <Listing
+                  key={String(listing.mlsId ?? listing.listingId)}
+                  listing={listing}
                 />
               ))}
             </ul>

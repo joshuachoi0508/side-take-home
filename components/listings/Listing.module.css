@@ -1,0 +1,43 @@
+.listing {
+  flex: 1 1 220px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.listingImage {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  object-position: center;
+  margin-bottom: 16px;
+}
+
+.propertyText {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 32px;
+  color: #2D2D2D;
+  margin-bottom: 5px;
+}
+
+.priceText {
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 24px;
+  color: #2D2D2D;
+  margin-bottom: 10px;
+}
+
+.addressText {
+  font-weight: 400;
+  font-size: 15px;
+  color: #2D2D2D;
+}
+
+.dateText {
+  font-weight: 400;
+  font-size: 14px;
+  color: #979797;
+  margin-top: 5px;
+}

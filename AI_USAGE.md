@@ -5,7 +5,8 @@
   - Generating API functions
   - Generating the custom hook for fetching listings
   - Generating `ListingsMap.jsx`
+  - Generating helper functions in `Listing.jsx`
 - Suggestions accepted as-is vs. modified
-  - I iterated on `simplyrets.js`: I generated the initial API functions, then asked for follow-up prompts to add a caching layer and error handling.
-  - One suggestion inlined the Google Maps API key in source; I moved it into `.env` files instead.
+  - Cursor suggestion inlined the Google Maps API key in source; I moved it into `.env` files instead.
   - I added the `MapSlotPlaceholder` in `ListingsMap.jsx` so the component is DRY-er
+  - I iterated on `getListPriceString` and `getAddressString` function in Listing.jsx to simplify them
