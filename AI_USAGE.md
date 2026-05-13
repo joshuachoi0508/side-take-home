@@ -1,0 +1,7 @@
+- Which AI tool did you use?
+  - I used CoPilot
+- What did you use it for?
+  - Autocomplete feature
+  - Generating API functions
+- Suggestions accepted as-is vs. modified
+  - I had some iterations with simplyrets.js. I got the initial API functions then asked for more prompts to add the caching layer and error handling.
