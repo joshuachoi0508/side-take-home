@@ -29,6 +29,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -45,3 +46,6 @@ next-env.d.ts
 !/.claude/commands/
 !/.claude/settings.json
 .aider*
+
+# IDEs
+/.vscode/

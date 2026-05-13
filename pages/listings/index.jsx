@@ -1,29 +1,77 @@
-import { useEffect, useState } from 'react';
-import { getListingsWithCache } from '../../lib/simplyrets';
-import './index.module.css';
+import dynamic from 'next/dynamic';
+import { useState } from 'react';
+import { useListings } from '../../hooks/useListings';
+import styles from './index.module.css';
+
+const ListingsMap = dynamic(
+  () => import('../../components/listings/ListingsMap'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className={styles.mapPlaceholder} role="status">
+        Loading map…
+      </div>
+    ),
+  }
+);
+
+const Listing = dynamic(
+  () => import('../../components/listings/Listing'),
+  {
+    ssr: false,
+  }
+);
 
 const Listings = () => {
-  const [listings, setListings] = useState([]);
-
-  useEffect(() => {
-    const fetchListings = async () => {
-      const data = await getListingsWithCache();
-      setListings(data);
-    };
-
-    fetchListings();
-  }, []);
+  const { data: listings = [], isLoading, error } = useListings();
+  const [mobileMapOpen, setMobileMapOpen] = useState(false);
 
   return (
-    <div>
-      <header>
+    <div className={styles.page}>
+      <header className={styles.header}>
         <h1>Property Listings</h1>
       </header>
-      <ul>
-        {listings.map((listing) => (
-          <li key={listing.id}>city - {listing.address.city}</li>
-        ))}
-      </ul>
+
+      <div
+        className={styles.main}
+        data-map-open={mobileMapOpen ? 'true' : undefined}
+      >
+        <aside
+          id="listings-map-panel"
+          className={styles.mapPanel}
+          aria-label="Map"
+        >
+          <div className={styles.mapInner}>
+            <ListingsMap />
+          </div>
+        </aside>
+
+        <div className={styles.listPanel}>
+          {isLoading && <div>Loading...</div>}
+          {error && <div>Error: {error.message}</div>}
+          
+          {!isLoading && !error && (
+            <ul>
+              {listings.map((listing) => (
+                <Listing 
+                  key={listing.id} 
+                  listing={listing} 
+                />
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className={styles.mapToggleFab}
+        onClick={() => setMobileMapOpen((open) => !open)}
+        aria-expanded={mobileMapOpen}
+        aria-controls="listings-map-panel"
+      >
+        {mobileMapOpen ? 'LIST VIEW' : 'MAP VIEW'}
+      </button>
     </div>
   );
 };

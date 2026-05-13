@@ -1,7 +1,11 @@
 - Which AI tool did you use?
-  - I used CoPilot
+  - I used GitHub Copilot and Cursor
 - What did you use it for?
-  - Autocomplete feature
+  - Autocomplete
   - Generating API functions
+  - Generating the custom hook for fetching listings
+  - Generating `ListingsMap.jsx`
 - Suggestions accepted as-is vs. modified
-  - I had some iterations with simplyrets.js. I got the initial API functions then asked for more prompts to add the caching layer and error handling.
+  - I iterated on `simplyrets.js`: I generated the initial API functions, then asked for follow-up prompts to add a caching layer and error handling.
+  - One suggestion inlined the Google Maps API key in source; I moved it into `.env` files instead.
+  - I added the `MapSlotPlaceholder` in `ListingsMap.jsx` so the component is DRY-er
