@@ -8,6 +8,14 @@ It uses Google Maps to display where each listing is along with its price.
 
 In the desktop view, the map and the listings are displayed on the same page. In the mobile view, the user can toggle between the list view and the map view.
 
+# How to get started
+
+1. Use **Node.js 20.9 or newer** (see `engines` in `package.json`).
+2. Install dependencies from the project root: `yarn`
+3. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` to a browser key for the Google Maps JavaScript API.
+4. Start the dev server: `yarn dev`, then open [http://localhost:3000/listings](http://localhost:3000/listings) (or use the link on the home page at `/`).
+5. To run tests, run `yarn test:ci`
+
 # Code Decisions
 - The application utilizes JavaScript, React, Next.js, and CSS. 
 - The application was built with help from Copilot and Cursor for efficiency and accuracy.
