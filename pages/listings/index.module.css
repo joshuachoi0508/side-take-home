@@ -119,19 +119,21 @@
     align-items: center;
     justify-content: center;
     position: fixed;
-    right: 16px;
-    bottom: 24px;
+    left: 50%;
+    bottom: 29px;
+    transform: translateX(-50%);
     z-index: 10;
-    padding: 12px 20px;
     border: none;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(55, 51, 66, 0.25);
-    background: #373342;
+    border-radius: 4px;
+    background: #CE87C1;
     color: #fff;
     font-size: 14px;
-    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
+    width: 127px;
+    height: 55px;
+    line-height: 24px;
+    font-weight: bold;
   }
 
   .mapToggleFab:focus-visible {
