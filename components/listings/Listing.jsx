@@ -82,3 +82,10 @@ const Listing = ({ listing }) => {
 };
 
 export default Listing;
+
+export {
+  findBathroomCount,
+  getListPriceString,
+  getAddressString,
+  getListedDateString,
+};
