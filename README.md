@@ -28,3 +28,4 @@ Although the application is responsive and clean, it lacks features. Here are so
 - Make the markers on the map clickable.
 - Add pagination to the list view in order to handle larger listing loads.
 - Add different sort options (price, bedroom count, bathroom count, listed date, etc).
+- Make the application more accessible using an accessibility checker such as WebYes or WAVE.
