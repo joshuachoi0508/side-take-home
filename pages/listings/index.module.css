@@ -86,6 +86,8 @@
   list-style: none;
   padding: 40px 50px;
   margin: 0;
+  container-type: inline-size;
+  container-name: property-listings;
 }
 
 @media (max-width: 768px) {

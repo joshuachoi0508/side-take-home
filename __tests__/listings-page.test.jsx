@@ -1,11 +1,24 @@
 /**
  * @jest-environment jsdom
  */
+import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { useListings } from '../hooks/useListings';
 
 jest.mock('@react-google-maps/api', () => ({
-  GoogleMap: ({ children }) => <div data-testid="google-map">{children}</div>,
+  GoogleMap: ({ children, onLoad, onBoundsChanged }) => {
+    React.useEffect(() => {
+      const fakeMap = {
+        getBounds: () => ({
+          getNorthEast: () => ({ lat: () => 30, lng: () => -94 }),
+          getSouthWest: () => ({ lat: () => 29, lng: () => -96 }),
+        }),
+      };
+      onLoad?.(fakeMap);
+      onBoundsChanged?.();
+    }, [onLoad, onBoundsChanged]);
+    return <div data-testid="google-map">{children}</div>;
+  },
   Marker: () => null,
   useJsApiLoader: () => ({ isLoaded: true, loadError: undefined }),
 }));
@@ -48,8 +61,21 @@ const mockListing = {
 };
 
 describe('Listings page', () => {
+  const originalGoogle = global.google;
+
   beforeEach(() => {
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY = 'test-key';
+    global.google = {
+      maps: {
+        event: {
+          trigger: jest.fn(),
+        },
+      },
+    };
+  });
+
+  afterEach(() => {
+    global.google = originalGoogle;
   });
 
   it('renders listing rows when data is returned', async () => {

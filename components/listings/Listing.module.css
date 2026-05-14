@@ -4,6 +4,14 @@
   box-sizing: border-box;
 }
 
+/* Two-column layout: cap width so a single item on the last row does not grow full-width */
+@container property-listings (min-width: 500px) {
+  .listing {
+    flex: 0 1 calc((100% - 59px) / 2);
+    max-width: calc((100% - 59px) / 2);
+  }
+}
+
 .media {
   position: relative;
   margin-bottom: 16px;

@@ -1,16 +1,13 @@
 - Which AI tool did you use?
   - I used GitHub Copilot and Cursor
 - What did you use it for?
-  - Autocomplete
-  - Generating API functions
-  - Generating the custom hook for fetching listings
   - Generating `ListingsMap.jsx`
   - Generating helper functions in `Listing.jsx`
-  - Favorite functionality
+  - Connection favorite functionality to the local storage
   - Google Map functionalities
   - Writing tests (Prompted which tests should be written)
 - Suggestions accepted as-is vs. modified
   - Cursor suggestion inlined the Google Maps API key in source; I moved it into `.env` files instead.
   - I added the `MapSlotPlaceholder` in `ListingsMap.jsx` so the component is DRY-er
-  - I iterated on `getListPriceString` and `getAddressString` functions in Listing.jsx to simplify thems
+  - I iterated on `getListPriceString` and `getAddressString` functions in Listing.jsx to simplify them
   - Fixed heart styling

@@ -1,5 +1,7 @@
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { GoogleMap, Marker, useJsApiLoader } from '@react-google-maps/api';
 import { formatListPriceShort } from '../../lib/formatListPriceShort';
+import { viewportBoxFromGoogleBounds } from '../../lib/listingViewportBounds';
 
 const mapContainerStyle = {
   width: '100%',
@@ -49,7 +51,7 @@ function getFirstListingCenter(listings) {
   return null;
 }
 
-export default function ListingsMap({ listings = [] }) {
+export default function ListingsMap(props) {
   if (!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) {
     return (
       <MapSlotPlaceholder>
@@ -59,9 +61,47 @@ export default function ListingsMap({ listings = [] }) {
     );
   }
 
+  return <ListingsMapWithGoogle {...props} />;
+}
+
+const ListingsMapWithGoogle = memo(function ListingsMapWithGoogle({
+  listings = [],
+  onViewportBoundsChange,
+  mapPanelVisible = true,
+}) {
+  const mapRef = useRef(null);
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
   });
+
+  const publishBounds = useCallback(() => {
+    if (!mapPanelVisible || !onViewportBoundsChange) return;
+
+    const map = mapRef.current;
+    const bounds = map?.getBounds?.();
+    const box = viewportBoxFromGoogleBounds(bounds);
+
+    if (box) onViewportBoundsChange(box);
+  }, [mapPanelVisible, onViewportBoundsChange]);
+
+  const mapCenter = useMemo(
+    () => getFirstListingCenter(listings) ?? defaultCenter,
+    [listings]
+  );
+
+  useEffect(() => {
+    if (!mapPanelVisible || !mapRef.current || !window.google?.maps?.event) {
+      return undefined;
+    }
+
+    const map = mapRef.current;
+    const id = window.requestAnimationFrame(() => {
+      window.google.maps.event.trigger(map, 'resize');
+      publishBounds();
+    });
+    
+    return () => window.cancelAnimationFrame(id);
+  }, [mapPanelVisible, publishBounds]);
 
   if (loadError) {
     return <MapSlotPlaceholder>Unable to load map.</MapSlotPlaceholder>;
@@ -71,14 +111,17 @@ export default function ListingsMap({ listings = [] }) {
     return <MapSlotPlaceholder>Loading map…</MapSlotPlaceholder>;
   }
 
-  const mapCenter = getFirstListingCenter(listings) ?? defaultCenter;
-
   return (
     <GoogleMap
       mapContainerStyle={mapContainerStyle}
       center={mapCenter}
       zoom={12}
       options={defaultOptions}
+      onLoad={(map) => {
+        mapRef.current = map;
+        publishBounds();
+      }}
+      onBoundsChanged={publishBounds}
     >
       {listings.map((listing) => {
         const lat = listing.geo?.lat;
@@ -112,4 +155,4 @@ export default function ListingsMap({ listings = [] }) {
       })}
     </GoogleMap>
   );
-}
+});

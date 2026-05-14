@@ -14,6 +14,7 @@ In the desktop view, the map and the listings are displayed on the same page. In
 - In order to make caching easier and keep the API functions simple, the application utilizes [React Query](https://tanstack.com/query/latest/docs/framework/react/overview). This will be useful in future expansions as well since it also works well as a server state management system.
 - In order to make the code DRY, especially for future expansions, code is divided into different folders (lib, hooks, components, etc). 
 - In order to make the code DRY, the `Listings` page is divided into three separate files - `index.jsx`, `Listings.jsx`, and `ListingsMap.jsx`. 
+- The tests focus on testing the functionality by testing different functions and hooks rather than checking for HTML elements or mimicking user interactions. This helps keep the tests focused on the core logic and avoids making them fragile if the UI structure changes.
 
 # Design Decisions
 - In order to prevent style overlaps, the application utilizes CSS modules. 
